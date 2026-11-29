@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — Physics Sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2b3a4a;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100vh; }
+  header { display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+    background: #22303e; color: #eef4f8; flex-wrap: wrap; }
+  header h1 { font-size: 20px; margin: 0 6px 0 0; letter-spacing: 0.5px; }
+  header h1 span { color: #ffd94d; }
+  #toolbar, #actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  #actions { margin-left: auto; }
+  button { border: 1px solid #4a5d70; background: #33465a; color: #eef4f8;
+    border-radius: 8px; padding: 7px 11px; font-size: 13px; cursor: pointer; }
+  button:hover { background: #41586e; }
+  button.active { background: #2b6cb0; border-color: #63b3ed; }
+  button.action { background: #6b3a1f; border-color: #a85424; }
+  button.action:hover { background: #7d4526; }
+  #stage { position: relative; flex: 1; min-height: 0; display: flex;
+    align-items: center; justify-content: center; background: #11141b; }
+  #game { max-width: 100%; max-height: 100%; display: block; touch-action: none;
+    cursor: crosshair; }
+  #banner { position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(43, 108, 176, 0.95); color: #fff; font-size: 19px; font-weight: 700;
+    padding: 10px 22px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s; white-space: nowrap; box-shadow: 0 4px 18px rgba(0,0,0,0.35); }
+  #banner.show { opacity: 1; }
+  footer { display: flex; gap: 18px; padding: 7px 14px; background: #22303e;
+    color: #c8d6e2; font-size: 13px; align-items: center; }
+  #status { font-weight: 600; color: #ffd94d; }
+  #hint { color: #9fb4c4; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🏗️ TUMBLE<span>YARD</span></h1>
+    <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+    <div id="actions" role="toolbar" aria-label="Actions"></div>
+  </header>
+  <div id="stage">
+    <canvas id="game" aria-label="Tumbleyard: a physics sandbox. Build towers from planks and crates, reach the star, or drive a vehicle over the pit."></canvas>
+    <div id="banner" role="status"></div>
+  </div>
+  <footer>
+    <span id="status" role="status"></span>
+    <span id="hint"></span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
